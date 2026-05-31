@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>환자 관리 시스템 - 다형성 시각화</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen font-sans">
+
+    <header class="bg-white border-b border-slate-200 py-6 px-8 shadow-xs">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+            <div>
+                <span class="text-xs font-semibold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-md">자료구조 과제 2</span>
+                <h1 class="text-2xl font-bold tracking-tight text-slate-900 mt-2">OOP 기반 환자 관리 시스템</h1>
+                <p class="text-sm text-slate-500 mt-1">다형성(Polymorphism)이 웹 환경에서 어떻게 동적으로 작동하는지 시각화</p>
+            </div>
+            <div class="flex gap-3 text-xs bg-slate-100 p-2 rounded-lg border border-slate-200">
+                <div class="px-3 py-1 bg-white rounded shadow-xs font-medium">상속 구조 시각화 완료</div>
+                <div class="px-3 py-1 bg-white rounded shadow-xs font-medium">메서드 오버라이딩 동적 검증</div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 md:px-8 py-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <div class="lg:col-span-2 space-y-8">
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                <div class="flex items-center gap-2 mb-6">
+                    <i data-lucide="network" class="text-indigo-600 w-5 h-5"></i>
+                    <h2 class="text-lg font-bold text-slate-900">클래스 계층 구조 (UML 추상화)</h2>
+                </div>
+                
+                <div class="flex flex-col items-center py-4 bg-slate-50 rounded-xl border border-dashed border-slate-200 relative overflow-x-auto">
+                    
+                    <div class="bg-amber-50 border-2 border-amber-400 p-4 rounded-xl shadow-xs w-64 text-center z-10">
+                        <div class="text-xs font-bold text-amber-700 tracking-wider mb-1">&lt;&lt;Abstract&gt;&gt;</div>
+                        <div class="font-bold text-slate-800 text-sm">PatientADT</div>
+                        <div class="text-left text-xs text-slate-600 mt-2 border-t border-amber-200 pt-2 space-y-0.5">
+                            <div>• name: str <span class="text-amber-600">(getter)</span></div>
+                            <div>• condition: str <span class="text-amber-600">(getter)</span></div>
+                            <div>• treat() <span class="text-amber-600">(abstract)</span></div>
+                            <div>• discharge() <span class="text-amber-600">(abstract)</span></div>
+                        </div>
+                    </div>
+
+                    <div class="h-8 w-0.5 bg-slate-300 my-1"></div>
+
+                    <div class="bg-indigo-50 border-2 border-indigo-500 p-4 rounded-xl shadow-xs w-64 text-center z-10">
+                        <div class="font-bold text-slate-800 text-sm">Patient</div>
+                        <div class="text-left text-xs text-slate-600 mt-2 border-t border-indigo-200 pt-2 space-y-0.5">
+                            <div>- _name, _condition: str</div>
+                            <div>- _is_admitted: bool</div>
+                            <div class="text-indigo-600 font-medium">• admit()</div>
+                            <div class="text-indigo-600 font-medium">• treat() <span class="text-slate-400 font-normal">(일반)</span></div>
+                            <div class="text-indigo-600 font-medium">• discharge()</div>
+                        </div>
+                    </div>
+
+                    <div class="w-full max-w-md flex justify-between px-16 mt-2">
+                        <div class="h-6 w-0.5 bg-slate-300"></div>
+                        <div class="h-6 w-0.5 bg-slate-300"></div>
+                        <div class="h-6 w-0.5 bg-slate-300"></div>
+                    </div>
+                    <div class="w-full max-w-md h-0.5 bg-slate-300 -mt-6 px-16"></div>
+
+                    <div class="grid grid-cols-3 gap-4 w-full px-4 mt-2 text-center min-w-[500px]">
+                        
+                        <button onclick="selectClass('Inpatient')" class="bg-emerald-50 hover:bg-emerald-100/80 border-2 border-emerald-500 p-3 rounded-xl shadow-xs transition-all text-left group cursor-pointer focus:outline-hidden focus:ring-2 focus:ring-emerald-400">
+                            <div class="font-bold text-slate-800 text-xs flex justify-between items-center">
+                                Inpatient
+                                <i data-lucide="mouse-pointer-click" class="w-3.5 h-3.5 text-emerald-500 opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                            </div>
+                            <div class="text-xs text-slate-500 mt-1.5 border-t border-emerald-200 pt-1.5 space-y-0.5 font-mono text-[11px]">
+                                <div>-_room_number: int</div>
+                                <div class="text-emerald-700 font-bold">• treat() [Override]</div>
+                            </div>
+                        </button>
+
+                        <button onclick="selectClass('Outpatient')" class="bg-sky-50 hover:bg-sky-100/80 border-2 border-sky-500 p-3 rounded-xl shadow-xs transition-all text-left group cursor-pointer focus:outline-hidden focus:ring-2 focus:ring-sky-400">
+                            <div class="font-bold text-slate-800 text-xs flex justify-between items-center">
+                                Outpatient
+                                <i data-lucide="mouse-pointer-click" class="w-3.5 h-3.5 text-sky-500 opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                            </div>
+                            <div class="text-xs text-slate-500 mt-1.5 border-t border-sky-200 pt-1.5 space-y-0.5 font-mono text-[11px]">
+                                <div>-_appointment_time: str</div>
+                                <div class="text-sky-700 font-bold">• treat() [Override]</div>
+                            </div>
+                        </button>
+
+                        <button onclick="selectClass('EmergencyPatient')" class="bg-rose-50 hover:bg-rose-100/80 border-2 border-rose-500 p-3 rounded-xl shadow-xs transition-all text-left group cursor-pointer focus:outline-hidden focus:ring-2 focus:ring-rose-400">
+                            <div class="font-bold text-slate-800 text-xs flex justify-between items-center">
+                                EmergencyPatient
+                                <i data-lucide="mouse-pointer-click" class="w-3.5 h-3.5 text-rose-500 opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                            </div>
+                            <div class="text-xs text-slate-500 mt-1.5 border-t border-rose-200 pt-1.5 space-y-0.5 font-mono text-[11px]">
+                                <div>-_priority_level: int</div>
+                                <div class="text-rose-700 font-bold">• treat() [Override]</div>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+                <p class="text-xs text-slate-400 mt-3 text-center">💡 하단의 자식 클래스 노드를 클릭하면 해당 다형성 메서드 명세를 빠르게 확인할 수 있습니다.</p>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                <div class="flex justify-between items-center mb-6">
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="play-circle" class="text-indigo-600 w-5 h-5"></i>
+                        <h2 class="text-lg font-bold text-slate-900">실시간 다형성(Polymorphism) 시뮬레이터</h2>
+                    </div>
+                    <span class="text-xs font-mono bg-slate-100 px-2 py-1 rounded text-slate-500">List&lt;Patient&gt; 인스턴스 루프</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                    
+                    <div id="card-Inpatient" class="border border-slate-200 p-4 rounded-xl transition-all shadow-xs bg-slate-50">
+                        <div class="flex justify-between items-start">
+                            <span class="text-[10px] bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded-full">Inpatient 인스턴스</span>
+                            <span class="text-xs font-mono text-slate-400">room: 101</span>
+                        </div>
+                        <h3 class="text-base font-bold text-slate-800 mt-2">안수빈</h3>
+                        <p class="text-xs text-slate-500">증상: 수술</p>
+                        <div class="mt-4 flex flex-col gap-1.5">
+                            <button onclick="triggerMethod('Inpatient', 'admit')" class="w-full text-left text-xs bg-white hover:bg-slate-100 text-slate-700 py-1.5 px-2.5 rounded border border-slate-200 font-medium transition-colors cursor-pointer">admit() 호출</button>
+                            <button onclick="triggerMethod('Inpatient', 'treat')" class="w-full text-left text-xs bg-emerald-600 hover:bg-emerald-700 text-white py-1.5 px-2.5 rounded font-bold transition-colors cursor-pointer flex justify-between items-center">
+                                <span>treat() 오버라이딩</span>
+                                <i data-lucide="zap" class="w-3 h-3"></i>
+                            </button>
+                            <button onclick="triggerMethod('Inpatient', 'discharge')" class="w-full text-left text-xs bg-white hover:bg-slate-100 text-slate-700 py-1.5 px-2.5 rounded border border-slate-200 font-medium transition-colors cursor-pointer">discharge() 호출</button>
+                        </div>
+                    </div>
+
+                    <div id="card-Outpatient" class="border border-slate-200 p-4 rounded-xl transition-all shadow-xs bg-slate-50">
+                        <div class="flex justify-between items-start">
+                            <span class="text-[10px] bg-sky-100 text-sky-800 font-bold px-2 py-0.5 rounded-full">Outpatient 인스턴스</span>
+                            <span class="text-xs font-mono text-slate-400">time: 14:00</span>
+                        </div>
+                        <h3 class="text-base font-bold text-slate-800 mt-2">정호윤</h3>
+                        <p class="text-xs text-slate-500">증상: 감기</p>
+                        <div class="mt-4 flex flex-col gap-1.5">
+                            <button onclick="triggerMethod('Outpatient', 'admit')" class="w-full text-left text-xs bg-white hover:bg-slate-100 text-slate-700 py-1.5 px-2.5 rounded border border-slate-200 font-medium transition-colors cursor-pointer">admit() 호출</button>
+                            <button onclick="triggerMethod('Outpatient', 'treat')" class="w-full text-left text-xs bg-sky-600 hover:bg-sky-700 text-white py-1.5 px-2.5 rounded font-bold transition-colors cursor-pointer flex justify-between items-center">
+                                <span>treat() 오버라이딩</span>
+                                <i data-lucide="zap" class="w-3 h-3"></i>
+                            </button>
+                            <button onclick="triggerMethod('Outpatient', 'discharge')" class="w-full text-left text-xs bg-white hover:bg-slate-100 text-slate-700 py-1.5 px-2.5 rounded border border-slate-200 font-medium transition-colors cursor-pointer">discharge() 호출</button>
+                        </div>
+                    </div>
+
+                    <div id="card-EmergencyPatient" class="border border-slate-200 p-4 rounded-xl transition-all shadow-xs bg-slate-50">
+                        <div class="flex justify-between items-start">
+                            <span class="text-[10px] bg-rose-100 text-rose-800 font-bold px-2 py-0.5 rounded-full">Emergency 인스턴스</span>
+                            <span class="text-xs font-mono text-slate-400">priority: 1</span>
+                        </div>
+                        <h3 class="text-base font-bold text-slate-800 mt-2">구재윤</h3>
+                        <p class="text-xs text-slate-500">증상: 사고</p>
+                        <div class="mt-4 flex flex-col gap-1.5">
+                            <button onclick="triggerMethod('EmergencyPatient', 'admit')" class="w-full text-left text-xs bg-white hover:bg-slate-100 text-slate-700 py-1.5 px-2.5 rounded border border-slate-200 font-medium transition-colors cursor-pointer">admit() 호출</button>
+                            <button onclick="triggerMethod('EmergencyPatient', 'treat')" class="w-full text-left text-xs bg-rose-600 hover:bg-rose-700 text-white py-1.5 px-2.5 rounded font-bold transition-colors cursor-pointer flex justify-between items-center">
+                                <span>treat() 오버라이딩</span>
+                                <i data-lucide="zap" class="w-3 h-3"></i>
+                            </button>
+                            <button onclick="triggerMethod('EmergencyPatient', 'discharge')" class="w-full text-left text-xs bg-white hover:bg-slate-100 text-slate-700 py-1.5 px-2.5 rounded border border-slate-200 font-medium transition-colors cursor-pointer">discharge() 호출</button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="bg-indigo-900 text-white p-4 rounded-xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+                    <div>
+                        <h4 class="text-sm font-bold">Main.py 일괄 배치 프로세스 시뮬레이션</h4>
+                        <p class="text-xs text-indigo-200 mt-0.5">배열에 담긴 모든 객체의 다형성 메서드를 연속 루프로 일괄 호출합니다.</p>
+                    </div>
+                    <button onclick="runMainPySimulation()" class="bg-white text-indigo-950 font-bold text-xs px-4 py-2 rounded-lg hover:bg-indigo-50 shadow-md transition-all cursor-pointer flex items-center gap-1.5 whitespace-nowrap">
+                        <i data-lucide="terminal" class="w-3.5 h-3.5"></i>
+                        배치 실행 (Loop)
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="space-y-8">
+            <div class="bg-slate-950 rounded-2xl p-5 border border-slate-800 shadow-xl flex flex-col h-[380px]">
+                <div class="flex justify-between items-center border-b border-slate-800 pb-3 mb-3">
+                    <div class="flex items-center gap-2">
+                        <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                        <span class="w-3 h-3 rounded-full bg-amber-500"></span>
+                        <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                        <span class="text-xs font-mono text-slate-400 font-semibold ml-2">Console Output Monitor</span>
+                    </div>
+                    <button onclick="clearConsole()" class="text-slate-500 hover:text-slate-300 text-xs transition-colors cursor-pointer">Clear</button>
+                </div>
+                <div id="console-logs" class="font-mono text-xs text-slate-300 space-y-2 overflow-y-auto flex-1 pr-1 scrollbar-thin">
+                    <div class="text-slate-500">// 객체 지향 다형성 출력 모니터가 준비되었습니다.</div>
+                    <div class="text-slate-500">// 위 카드에서 메서드를 클릭하거나 '배치 실행'을 클릭하세요.</div>
+                </div>
+            </div>
+
+            <div id="info-panel" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm transition-all">
+                <div class="flex items-center gap-2 mb-3">
+                    <i data-lucide="info" class="text-indigo-600 w-4 h-4"></i>
+                    <h3 id="info-title" class="text-sm font-bold text-slate-900">클래스 다형성 정보</h3>
+                </div>
+                <p id="info-desc" class="text-xs text-slate-600 leading-relaxed">
+                    부모 클래스인 <code class="bg-slate-100 text-indigo-600 px-1 py-0.5 rounded font-mono">Patient</code>에서 상속된 다형성 인터페이스 구조체입니다. 자식 객체들은 동일한 이름의 <code class="bg-slate-100 text-indigo-600 px-1 py-0.5 rounded font-mono">treat()</code> 메시지를 수신하지만, 동적 바인딩을 통해 내부적으로 각기 오버라이딩된 서로 다른 비즈니스 로직을 동적으로 수행합니다.
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 mt-16 py-6 text-center text-xs text-slate-400">
+        <p>© 2026 자료구조 과제 2 - OOP 다형성 구현 프로젝트</p>
+    </footer>
+
+    <script>
+        // 1. JavaScript 클래스로 구현한 환자 OOP 상속 아키텍처 구현 (파이썬 코드 1:1 완벽 이식)
+        class Patient {
+            constructor(name, condition) {
+                this._name = name;
+                this._condition = condition;
+                this._is_admitted = false;
+            }
+
+            get name() { return this._name; }
+            get condition() { return this._condition; }
+
+            admit() {
+                this._is_admitted = true;
+                return `${this._name}님이 입원 처리되었습니다.`;
+            }
+
+            treat() {
+                return `${this._name}님이 일반 치료를 받고 있습니다.`;
+            }
+
+            discharge() {
+                if (this._is_admitted) {
+                    this._is_admitted = false;
+                    return `${this._name}님이 퇴원하였습니다.`;
+                } else {
+                    return `${this._name}님은 현재 입원 상태가 아닙니다.`;
+                }
+            }
+        }
+
+        // 1-2. Patient 상속 - 입원 환자 클래스
+        class Inpatient extends Patient {
+            constructor(name, condition, room_number) {
+                super(name, condition);
+                this._room_number = room_number;
+            }
+
+            treat() { // Method Overriding
+                return `[입원 환자] ${this.name}님(병실 ${this._room_number})이 집중 치료를 받고 있습니다.`;
+            }
+        }
+
+        // 1-3. Patient 상속 - 외래 환자 클래스
+        class Outpatient extends Patient {
+            constructor(name, condition, appointment_time) {
+                super(name, condition);
+                this._appointment_time = appointment_time;
+            }
+
+            treat() { // Method Overriding
+                return `[외래 환자] ${this.name}님은 ${this._appointment_time}에 진료 예약이 되어 있습니다.`;
+            }
+        }
+
+        // 1-4. Patient 상속 - 응급 환자 클래스
+        class EmergencyPatient extends Patient {
+            constructor(name, condition, priority_level) {
+                super(name, condition);
+                this._priority_level = priority_level;
+            }
+
+            treat() { // Method Overriding
+                return `[응급 환자] ${this.name}님(우선순위 ${this._priority_level})이 즉시 치료를 받고 있습니다.`;
+            }
+        }
+
+        // 2. 인스턴스 데이터 생성 (main.py 내 선언된 객체 배열과 동일 구조체 세팅)
+        const patientInstances = {
+            Inpatient: new Inpatient("안수빈", "수술", 101),
+            Outpatient: new Outpatient("정호윤", "감기", "14:00"),
+            EmergencyPatient: new EmergencyPatient("구재윤", "사고", 1)
+        };
+
+        // 3. UI 인터랙션 함수 제어
+        const consoleLogs = document.getElementById('console-logs');
+
+        function appendLog(message, type = 'normal') {
+            const logRow = document.createElement('div');
+            if (type === 'title') {
+                logRow.className = "text-indigo-400 font-bold mt-2 border-b border-slate-900 pb-1";
+            } else if (type === 'success') {
+                logRow.className = "text-emerald-400 font-semibold";
+            } else {
+                logRow.className = "text-slate-200 pl-2 border-l-2 border-slate-800";
+            }
+            logRow.textContent = message;
+            consoleLogs.appendChild(logRow);
+            consoleLogs.scrollTop = consoleLogs.scrollHeight;
+        }
+
+        function clearConsole() {
+            consoleLogs.innerHTML = `<div class="text-slate-500">// 모니터 로그 가 비워졌습니다.</div>`;
+        }
+
+        // 단일 메서드 트리거 (다형성 및 상속 공통 연산 확인)
+        function triggerMethod(className, method) {
+            // 하이라이팅 효과 부여
+            const activeCard = document.getElementById(`card-${className}`);
+            activeCard.classList.remove('bg-slate-50', 'border-slate-200');
+            
+            let highlightColor = 'border-indigo-500';
+            if (className === 'Inpatient') highlightColor = 'border-emerald-500 bg-emerald-50/20';
+            if (className === 'Outpatient') highlightColor = 'border-sky-500 bg-sky-50/20';
+            if (className === 'EmergencyPatient') highlightColor = 'border-rose-500 bg-rose-50/20';
+            
+            activeCard.className = `border-2 ${highlightColor} p-4 rounded-xl transition-all shadow-md`;
+
+            setTimeout(() => {
+                activeCard.className = "border border-slate-200 p-4 rounded-xl transition-all shadow-xs bg-slate-50";
+            }, 600);
+
+            // 해당 인스턴스의 다형성 런타임 결과값 바인딩 및 출력
+            const instance = patientInstances[className];
+            const outputMessage = instance[method]();
+            appendLog(`[${className}.${method}()] -> ${outputMessage}`);
+        }
+
+        // main.py의 실행 사이클을 그대로 시뮬레이션
+        function runMainPySimulation() {
+            clearConsole();
+            const list = [patientInstances.Inpatient, patientInstances.Outpatient, patientInstances.EmergencyPatient];
+
+            appendLog("=== 환자 입원 처리 ===", "title");
+            list.forEach(p => appendLog(p.admit()));
+
+            appendLog("=== 치료 진행 (Polymorphism 핵심 루프) ===", "title");
+            // 동일한 명세의 .treat() 메서드를 호출하지만 동적으로 다른 결과값이 매칭 출력 (다형성)
+            list.forEach(p => appendLog(p.treat(), 'success'));
+
+            appendLog("=== 퇴원 처리 ===", "title");
+            list.forEach(p => appendLog(p.discharge()));
+        }
+
+        // 클래스 노드 선택 시 상세 가이드 데이터 연동 제어
+        const classDetails = {
+            Inpatient: {
+                title: "Inpatient (입원 환자 클래스)",
+                desc: "Patient 기본 클래스를 상속받습니다. 고유 인스턴스 변수로 내부 병실 번호(_room_number) 속성을 확장하여 캡슐화합니다. treat() 추상 규격을 재정의(Override)하여 병실 내부 환경에서의 집중 치료 특화 메시지를 리턴하도록 다형성을 구현했습니다."
+            },
+            Outpatient: {
+                title: "Outpatient (외래 환자 클래스)",
+                desc: "Patient 기본 클래스를 상속받습니다. 예약 시간 데이터를 관리하기 위한 전용 멤버 변수(_appointment_time)를 가집니다. treat() 메시지 수신 시, 입원 상태 여부와 관계없이 사전에 조율된 외래 예약 스케줄 문자열을 출력하는 구조체 인터페이스 동작을 커스텀 오버라이딩했습니다."
+            },
+            EmergencyPatient: {
+                title: "EmergencyPatient (응급 환자 클래스)",
+                desc: "Patient 기본 클래스를 상속받습니다. 위급성을 분류하는 정수형 척도 필드(_priority_level) 속성을 확보하고 있습니다. 중환자 분류 체계에 따라 순번에 구애받지 않고 treat() 메서드 호출 순간 즉시 처치가 수행되어야 하는 크리티컬 비즈니스 연산 로직을 오버라이딩 인터페이스로 실현했습니다."
+            }
+        };
+
+        function selectClass(className) {
+            document.getElementById('info-title').textContent = classDetails[className].title;
+            document.getElementById('info-desc').textContent = classDetails[className].desc;
+            
+            // 시각적 강조 피드백 효과 추가
+            const panel = document.getElementById('info-panel');
+            panel.classList.add('ring-2', 'ring-indigo-500', 'bg-indigo-50/10');
+            setTimeout(() => {
+                panel.classList.remove('ring-2', 'ring-indigo-500', 'bg-indigo-50/10');
+            }, 500);
+        }
+
+        // Lucide 아이콘 렌더링 초기화
+        lucide.createIcons();
+    </script>
+</body>
+</html>
